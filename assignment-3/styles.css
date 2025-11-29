@@ -1,0 +1,67 @@
+/* Custom styles for glassmorphism effect and background */
+body {
+    font-family: 'Inter', sans-serif;
+    /* Defined the background gradient */
+    background: linear-gradient(135deg, #1e3a8a, #0c4a6e);
+    animation: backgroundShift 10s ease-in-out infinite alternate;
+}
+.weather-card {
+    /* Glassmorphism properties */
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.08);
+    animation: cardFadeIn 1.2s ease-out;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+.weather-card:hover {
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), 0 4px 16px rgba(0, 0, 0, 0.2);
+    transform: translateY(-2px);
+}
+.loading-pulse {
+    animation: pulse 1.5s ease-in-out infinite;
+}
+.weather-display-visible {
+    animation: weatherFadeIn 0.8s ease-out;
+}
+/* Custom scrollbar for forecast container for better aesthetics */
+.forecast-container::-webkit-scrollbar {
+    height: 6px;
+}
+.forecast-container::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+}
+.forecast-container > div {
+    animation: forecastItemFadeIn 0.6s ease-out forwards;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.forecast-container > div:nth-child(1) { animation-delay: 0.1s; }
+.forecast-container > div:nth-child(2) { animation-delay: 0.2s; }
+.forecast-container > div:nth-child(3) { animation-delay: 0.3s; }
+.forecast-container > div:nth-child(4) { animation-delay: 0.4s; }
+.forecast-container > div:nth-child(5) { animation-delay: 0.5s; }
+.forecast-container > div:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+/* Keyframes for animations */
+@keyframes backgroundShift {
+    0% { background: linear-gradient(135deg, #1e3a8a, #0c4a6e); }
+    100% { background: linear-gradient(135deg, #0c4a6e, #1e3a8a); }
+}
+@keyframes cardFadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes weatherFadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+    animation: fadeIn 1.5s ease-out forwards;
+}

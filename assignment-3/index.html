@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Forecast</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 text-white">
+
+    <div class="weather-card w-full max-w-sm sm:max-w-md md:max-w-lg lg:max-w-2xl xl:max-w-4xl p-4 sm:p-6 md:p-10 rounded-3xl transition-all duration-500">
+        <header class="text-center mb-6">
+            <h1 class="text-3xl md:text-4xl font-extrabold mb-4">Weather</h1>
+            <div class="flex flex-col md:flex-row gap-3">
+                <input
+                    type="text"
+                    id="city-input"
+                    placeholder="Enter city name (e.g., London, Tokyo)"
+                    class="flex-grow p-3 rounded-full bg-white bg-opacity-20 text-white placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-white transition duration-300"
+                >
+                <button id="search-btn"
+                    class="w-full md:w-auto px-6 py-3 rounded-full bg-yellow-500 hover:bg-yellow-400 text-gray-900 font-semibold shadow-lg transition duration-300 flex items-center justify-center space-x-2 disabled:opacity-50"
+                >
+                    <svg id="search-icon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd" />
+                    </svg>
+                    <span id="search-text">Search</span>
+                    <div id="loading-spinner" class="hidden h-5 w-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                </button>
+            </div>
+        </header>
+
+       
+        <div id="message-area" class="text-center mb-6 h-6">
+           
+        </div>
+
+        <main id="weather-display" class="hidden">
+            <section class="current-weather flex flex-col items-center justify-center border-b border-white border-opacity-30 pb-6 mb-6">
+                <h2 id="city" class="text-3xl sm:text-4xl md:text-5xl font-bold mb-2 text-center">City</h2>
+                <div class="flex items-center space-x-4">
+                    <img id="icon" src="" alt="Weather Icon" class="w-20 h-20 sm:w-24 sm:h-24 transition-transform duration-500 hover:scale-110">
+                    <p id="temperature" class="text-5xl sm:text-6xl md:text-7xl font-light">--°C</p>
+                </div>
+                <p id="description" class="text-xl capitalize mb-4">Description</p>
+                <div class="additional-info flex flex-col sm:flex-row justify-center gap-4 sm:gap-6 text-sm text-gray-200">
+                    <p>Humidity: <span id="humidity" class="font-semibold">--%</span></p>
+                    <p>Wind Speed: <span id="wind" class="font-semibold">-- m/s</span></p>
+                </div>
+            </section>
+
+            
+            <section class="forecast">
+                <h3 class="text-center text-2xl font-semibold mb-4">5-Day Forecast</h3>
+                <div id="forecast-container" class="forecast-container flex overflow-x-auto py-2 space-x-4">
+                    <!-- Forecast items will be dynamically added here -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Link external JavaScript file -->
+    <script src="script.js"></script>
+</body>
+</html>
